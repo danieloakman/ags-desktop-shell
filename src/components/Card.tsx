@@ -7,7 +7,12 @@ export type CardProps = Omit<JSX.IntrinsicElements['box'], 'cssClasses'> & {
   cssClasses?: StyleClass[] | Accessor<StyleClass[]>;
 };
 
-export default function Card({ cssClasses = [], children, spacing = SPACING, ...props }: CardProps) {
+export default function Card({
+  cssClasses = [],
+  children,
+  spacing = SPACING,
+  ...props
+}: CardProps) {
   const _cssClasses = toAccessor(cssClasses);
   return (
     <box
