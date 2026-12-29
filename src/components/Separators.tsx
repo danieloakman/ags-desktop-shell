@@ -11,7 +11,10 @@ export function Vr(props: VrProps) {
   return <Gtk.Separator {...props} />;
 }
 
-export interface HrProps extends Omit<Partial<JSX.IntrinsicElements['box']>, 'name' | 'cssClasses'> {
+export interface HrProps extends Omit<
+  Partial<JSX.IntrinsicElements['box']>,
+  'name' | 'cssClasses'
+> {
   cssClasses?: StyleClass[];
 }
 

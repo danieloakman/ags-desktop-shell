@@ -59,12 +59,7 @@ export default function Bluetooth() {
           <BluetoothConnection />
         </button>
 
-        <label
-          label={connectedLabel}
-          hexpand
-          xalign={0}
-          ellipsize={Pango.EllipsizeMode.END}
-        />
+        <label label={connectedLabel} hexpand xalign={0} ellipsize={Pango.EllipsizeMode.END} />
 
         <button onClicked={toggleOpen} cssClasses={classes('btn-ghost', 'rounded-full')}>
           <Icon name={open((v) => (v ? 'chevron-down' : 'chevron-right'))} />
@@ -137,7 +132,10 @@ export default function Bluetooth() {
                   const connecting = createBinding(device, 'connecting');
                   const alias = createBinding(device, 'alias');
                   return (
-                    <button cssClasses={classes('btn-ghost')} onClicked={() => toggleDevice(device)}>
+                    <button
+                      cssClasses={classes('btn-ghost')}
+                      onClicked={() => toggleDevice(device)}
+                    >
                       <box spacing={SPACING}>
                         <Icon
                           name={createComputed([connected, connecting], (c, ing) =>

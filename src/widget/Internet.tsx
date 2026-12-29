@@ -74,12 +74,7 @@ export default function Internet() {
           }
         </With>
 
-        <label
-          label={connectionLabel}
-          hexpand
-          xalign={0}
-          ellipsize={Pango.EllipsizeMode.END}
-        />
+        <label label={connectionLabel} hexpand xalign={0} ellipsize={Pango.EllipsizeMode.END} />
 
         <button onClicked={toggleOpen} cssClasses={classes('btn-ghost', 'rounded-full')}>
           <Icon name={open((v) => (v ? 'chevron-down' : 'chevron-right'))} />
@@ -232,7 +227,8 @@ export function InternetConnection() {
               />
             );
           if (type === 'wired') return <Icon name="cable" tooltipText="Wired connection" />;
-          if (wifiDevice?.enabled) return <Icon name="wifi" tooltipText="Wi-Fi on, not connected" />;
+          if (wifiDevice?.enabled)
+            return <Icon name="wifi" tooltipText="Wi-Fi on, not connected" />;
           return <Icon name="wifi-off" tooltipText="No network" />;
         }}
       </With>

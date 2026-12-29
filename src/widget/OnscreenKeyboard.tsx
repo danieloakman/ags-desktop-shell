@@ -1,17 +1,18 @@
 import { execAsync } from 'ags/process';
 import Icon from '../components/Icon';
-import { createExternal, createState } from 'ags';
+import { createExternal } from 'ags';
 import { noop } from '@/js-utils';
-import { hasTouchDevice } from '../utils/hyprland';
+import { hasTouchDevice, layerVisible } from '../utils/hyprland';
 import { classes } from '@/utils/styles';
 import { Theme } from '@/utils/theme';
 
-const [isOnScreenKeyboardVisible, setIsOnScreenKeyboardVisible] = createState(false);
+// wvkbd only has a layer surface while shown, so this also tracks swipes and keybinds.
+const isOnScreenKeyboardVisible = layerVisible('wvkbd');
 
 export const toggleOnScreenKeyboard = () =>
-  execAsync(`zsh -c "kill -34 $(ps -C wvkbd-mobintl | awk 'NR>1 {print $1}')"`)
-    .then(() => setIsOnScreenKeyboardVisible((v) => !v))
-    .catch((err) => console.error('Failed to toggle on-screen keyboard', err));
+  execAsync(`zsh -c "kill -34 $(ps -C wvkbd-mobintl | awk 'NR>1 {print $1}')"`).catch((err) =>
+    console.error('Failed to toggle on-screen keyboard', err),
+  );
 
 export default function OnscreenKeyboard() {
   const icon = isOnScreenKeyboardVisible.as((v) => (v ? 'keyboard-off' : 'keyboard'));

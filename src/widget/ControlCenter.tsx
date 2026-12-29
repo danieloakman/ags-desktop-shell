@@ -33,11 +33,7 @@ function ControlCenterHero() {
         <BatteryInfo showPercentage />
         <box spacing={SPACING} valign={Gtk.Align.CENTER}>
           <InternetConnection />
-          <label
-            label={heroNetworkLabel}
-            ellipsize={Pango.EllipsizeMode.END}
-            maxWidthChars={18}
-          />
+          <label label={heroNetworkLabel} ellipsize={Pango.EllipsizeMode.END} maxWidthChars={18} />
         </box>
       </box>
       <label
