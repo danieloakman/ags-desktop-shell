@@ -1,0 +1,3 @@
+kind: Fixed
+body: On-screen keyboard button follows the keyboard's real visibility, however it was toggled
+time: 2026-12-30T08:43:08.479896927+11:00

@@ -42,3 +42,6 @@ jobs:
 
       - name: Format (prettier)
         run: bun run format:check
+
+      - name: Test
+        run: bun test
